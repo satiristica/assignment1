@@ -1,21 +1,77 @@
 package library
 
+import (
+	"fmt"
+)
 
 type Book struct {
-	ID			string
-	Title		string
-	Author		string
-	IsBorrowed	bool
+	ID         string
+	Title      string
+	Author     string
+	IsBorrowed bool
 }
-
 
 type Library struct {
 	books map[string]Book
 }
 
-func newLibrary() *Library {
+func NewLibrary() *Library {
 	return &Library{
 		books: make(map[string]Book),
 	}
 }
-	
+
+func (l *Library) AddBook(b Book) error {
+	_, exists := l.books[b.ID]
+
+	if exists {
+		return fmt.Errorf("Book ID-%s already exists", b.ID)
+	}
+
+	l.books[b.ID] = b
+	return nil
+}
+
+func (l *Library) BorrowBook(id string) error {
+	book, exists := l.books[id]
+
+	if !exists {
+		return fmt.Errorf("Book ID-%s is not found", id)
+	}
+
+	if book.IsBorrowed {
+		return fmt.Errorf("Book ID-%s is already borrowed", id)
+	}
+
+	book.IsBorrowed = true
+	l.books[id] = book
+	return nil
+}
+
+func (l *Library) ReturnBook(id string) error {
+	book, exists := l.books[id]
+	if !exists {
+		return fmt.Errorf("Book ID-%s is not found", id)
+	}
+
+	if !book.IsBorrowed {
+		return fmt.Errorf("Book ID-%s is not borrowed", id)
+	}
+
+	book.IsBorrowed = false
+	l.books[id] = book
+	return nil
+}
+
+func (l *Library) ListAvailableBooks() []Book {
+	available := make([]Book, 0)
+
+	for _, book := range l.books {
+		if !book.IsBorrowed {
+			available = append(available, book)
+		}
+	}
+
+	return available
+}
+
