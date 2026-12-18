@@ -1,9 +1,13 @@
 package main
 
 import (
-	"fmt"
+	"bufio"
+	"os"
+	"github.com/satiristica/assignment1/library"
 )
 
 func main() {
-	fmt.Println("Hello")
+	input := bufio.NewScanner(os.Stdin)
+	lib := library.NewLibrary()
+	lib.RunMenu(input)
 }
