@@ -5,20 +5,12 @@ import (
 	"math"
 )
 
-
-type Transaction struct {
-	Kind   string
-	Amount float64
-}
-
-
 type BankAccount struct {
 	AccountNumber string
 	HolderName    string
 	Balance       float64
 	Transactions  []Transaction
 }
-
 
 func (a *BankAccount) Deposit(amount float64) error {
 	if !validAmount(amount) {
@@ -34,8 +26,6 @@ func (a *BankAccount) Deposit(amount float64) error {
 	a.Transactions = append(a.Transactions, Transaction{Kind: "Deposit", Amount: amount})
 	return nil
 }
-
-
 
 func (a *BankAccount) Withdraw(amount float64) error {
 	if !validAmount(amount) {
