@@ -7,7 +7,7 @@ import (
 func RunCompany() {
 	c := NewCompany()
 
-	fullTime := FullTimeEmployee{ID: 1, Name: "John", MonthlySalary: 600000}
+	fullTime := FullTimeEmployee{ID: 10, Name: "John", MonthlySalary: 600000}
 	partTime := PartTimeEmployee{ID: 2, Name: "Jane", HourlyRate: 2700, HoursWorked: 36}
 
 	if err := c.AddEmployee(fullTime.ID, fullTime); err != nil {
