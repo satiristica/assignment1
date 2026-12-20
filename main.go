@@ -6,10 +6,10 @@ import (
 	"os"
 	"strings"
 
+	"github.com/satiristica/assignment1/bank"
 	"github.com/satiristica/assignment1/company"
 	"github.com/satiristica/assignment1/library"
 	"github.com/satiristica/assignment1/shapes"
-	"github.com/satiristica/assignment1/bank"
 )
 
 func main() {
