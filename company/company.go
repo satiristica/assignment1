@@ -14,7 +14,6 @@ func NewCompany() *Company {
 	}
 }
 
-
 func (c *Company) AddEmployee(id uint64, employee Employee) error {
 	_, exists := c.employees[id]
 	if exists {
@@ -23,4 +22,10 @@ func (c *Company) AddEmployee(id uint64, employee Employee) error {
 
 	c.employees[id] = employee
 	return nil
+}
+
+func (c *Company) ListEmployees() {
+	for _, employee := range c.employees {
+		fmt.Println(employee.GetDetails())
+	}
 }
