@@ -11,8 +11,8 @@ type Triangle struct {
 }
 
 func (t Triangle) Area() float64 {
-	s := t.Perimeter() / 2
-	return math.Sqrt(s * (s - t.SideA) * (s - t.SideB) * (s - t.SideC))
+	halfPerimeter := t.Perimeter() / 2
+	return math.Sqrt(halfPerimeter * (halfPerimeter - t.SideA) * (halfPerimeter - t.SideB) * (halfPerimeter - t.SideC))
 }
 
 func (t Triangle) Perimeter() float64 {
