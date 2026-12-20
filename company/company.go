@@ -2,7 +2,6 @@ package company
 
 import (
 	"fmt"
-	"slices"
 )
 
 type Company struct {
@@ -26,15 +25,7 @@ func (c *Company) AddEmployee(id uint64, employee Employee) error {
 }
 
 func (c *Company) ListEmployees() {
-	var ids []uint64
-
-	for id := range c.employees {
-		ids = append(ids, id)
-	}
-
-	slices.Sort(ids)
-
-	for _, id := range ids {
-		fmt.Println(c.employees[id].GetDetails())
+	for _, employee := range c.employees {
+		fmt.Println(employee.GetDetails())
 	}
 }
